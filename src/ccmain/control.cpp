@@ -263,6 +263,11 @@ bool Tesseract::RecogAllWordsPassN(int pass_n, ETEXT_DESC* monitor,
   #endif  // ndef DISABLED_LEGACY_ENGINE
 
     classify_word_and_language(pass_n, pr_it, word);
+    // Text Fairy (tf-tnh): the running certainty, read by the progress callback; recognition is not changed.
+    if (monitor != nullptr && word->word->best_choice != nullptr) {
+      monitor->certainty_sum += word->word->best_choice->certainty();
+      ++monitor->certainty_count;
+    }
     if (tessedit_dump_choices || debug_noise_removal) {
       tprintf("Pass%d: %s [%s]\n", pass_n,
               word->word->best_choice->unichar_string().c_str(),

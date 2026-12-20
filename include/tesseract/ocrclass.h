@@ -111,6 +111,9 @@ class ETEXT_DESC {  // output header
       nullptr};                       /// called whenever progress increases
   PROGRESS_FUNC2 progress_callback2;  /// monitor-aware progress callback
   void* cancel_this{nullptr};         /// this or other data for cancel
+  /// Text Fairy (tf-tnh): sum and count of the recognised words' certainties so far, for the running mean.
+  float certainty_sum{0.0f};
+  int certainty_count{0};
   std::chrono::steady_clock::time_point end_time;
   /// Time to stop. Expected to be set only
   /// by call to set_deadline_msecs().
